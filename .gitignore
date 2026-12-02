@@ -1,0 +1,11 @@
+/.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+/dados/
+*.wav
+*.flac
+*.zip
+/output/
+/ensaio_MEDIA/
+comparacao_ensaio.png
