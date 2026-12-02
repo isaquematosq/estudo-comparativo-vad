@@ -2,6 +2,8 @@
 
 O projeto compara Peak Thresholding e Short-Time Energy (STE) em 49 gravações do C-ORAL-BRASIL II. Cada gravação passa pelos dois métodos na sua taxa de amostragem original. O repositório inclui as tabelas e as figuras. A execução local gera os quatro WAVs de cada faixa em [resultados](resultados/).
 
+Trabalho desenvolvido no ICMC-USP.
+
 ## Obtenção da base
 
 Baixe o conjunto `MEDIA_PUBLISHED` pela [página oficial do C-ORAL-BRASIL II](https://c-oral-brasil.org/c-oral-brasil-ii.php). Extraia as pastas das gravações em `dados/MEDIA_PUBLISHED/`, mantendo a estrutura do arquivo original. Um exemplo de caminho é `dados/MEDIA_PUBLISHED/bmedin02/bmedin02.wav`. Confira se há 49 WAVs antes de executar o processamento.
