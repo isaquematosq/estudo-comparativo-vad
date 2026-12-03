@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 /dados/
+/graficos/
+/resultados/
 *.wav
 *.flac
 *.zip

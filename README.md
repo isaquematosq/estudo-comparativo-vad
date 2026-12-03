@@ -1,6 +1,6 @@
 # Remoção de silêncio em gravações de fala
 
-O projeto compara Peak Thresholding e Short-Time Energy (STE) em 49 gravações do C-ORAL-BRASIL II. Cada gravação passa pelos dois métodos na sua taxa de amostragem original. O repositório inclui as tabelas e as figuras. A execução local gera os quatro WAVs de cada faixa em [resultados](resultados/).
+O projeto compara Peak Thresholding e Short-Time Energy (STE) em 49 gravações do C-ORAL-BRASIL II. Cada gravação passa pelos dois métodos na sua taxa de amostragem original. A execução local gera as tabelas, os quatro WAVs e a figura de cortes de cada faixa em `resultados/`.
 
 Trabalho desenvolvido no ICMC-USP por Isaque Gabriel Santos Queiroz Matos, Matheus Alves Oliveira e Leonardo Pedroso Mendes.
 
@@ -35,13 +35,13 @@ As 49 gravações somam 16.960,713 s. Os percentuais abaixo usam a duração tot
 | STE | 2.882 | 998,266 | 14,386 | 15.948,061 | 5,97% |
 
 - Em cada pasta de faixa, os arquivos com sufixo `_processado.wav` contêm a edição final. Os arquivos `_removido.wav` contêm os interiores descartados em ordem temporal. A figura `detalhe_cortes.png` destaca esses interiores sobre o WAV original.
-- O [CSV de cortes](resultados/janelas_removidas.csv) registra um intervalo contínuo por linha em coordenadas da gravação original, com início inclusivo e fim exclusivo. O [CSV de métricas](resultados/metricas.csv) distingue as amostras descartadas das sobrepostas. A contagem satisfaz `originais = finais + removidas + sobrepostas`.
-- A [tabela global](resultados/global.csv) apresenta a redução ponderada por amostras e por duração. Elas podem diferir porque o corpus inclui várias taxas de amostragem. Em [pares.csv](resultados/pares.csv), cada linha compara a mesma gravação, com diferença em pontos percentuais calculada como STE menos Peak.
+- O `janelas_removidas.csv` registra um intervalo contínuo por linha em coordenadas da gravação original, com início inclusivo e fim exclusivo. O `metricas.csv` distingue as amostras descartadas das sobrepostas. A contagem satisfaz `originais = finais + removidas + sobrepostas`.
+- A tabela `global.csv` apresenta a redução ponderada por amostras e por duração. Elas podem diferir porque o corpus inclui várias taxas de amostragem. Em `pares.csv`, cada linha compara a mesma gravação, com diferença em pontos percentuais calculada como STE menos Peak.
 - O tempo de classificação é a mediana de três execuções por método e gravação.
 
 ## Figuras do artigo
 
-As figuras foram elaboradas em Python com a biblioteca Matplotlib. Uma [versão anterior de visualizacao.py](https://github.com/isaquematosq/estudo-comparativo-vad/blob/4d0ba3df32212f4f449e2f986b39a2b1dd20935e/scripts/visualizacao.py) gerou os cinco arquivos de [graficos/](graficos/).
+As figuras foram elaboradas em Python com a biblioteca Matplotlib. Uma [versão anterior de visualizacao.py](https://github.com/isaquematosq/estudo-comparativo-vad/blob/4d0ba3df32212f4f449e2f986b39a2b1dd20935e/scripts/visualizacao.py) gerou os cinco arquivos de `graficos/`.
 
 | Arquivo | Conteúdo |
 |---|---|
