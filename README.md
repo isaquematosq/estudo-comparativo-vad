@@ -37,7 +37,21 @@ As 49 gravações somam 16.960,713 s. Os percentuais abaixo usam a duração tot
 - Em cada pasta de faixa, os arquivos com sufixo `_processado.wav` contêm a edição final. Os arquivos `_removido.wav` contêm os interiores descartados em ordem temporal. A figura `detalhe_cortes.png` destaca esses interiores sobre o WAV original.
 - O [CSV de cortes](resultados/janelas_removidas.csv) registra um intervalo contínuo por linha em coordenadas da gravação original, com início inclusivo e fim exclusivo. O [CSV de métricas](resultados/metricas.csv) distingue as amostras descartadas das sobrepostas. A contagem satisfaz `originais = finais + removidas + sobrepostas`.
 - A [tabela global](resultados/global.csv) apresenta a redução ponderada por amostras e por duração. Elas podem diferir porque o corpus inclui várias taxas de amostragem. Em [pares.csv](resultados/pares.csv), cada linha compara a mesma gravação, com diferença em pontos percentuais calculada como STE menos Peak.
-- Os cinco gráficos gerais e o código que os gerou estão na [versão do artigo](https://github.com/isaquematosq/estudo-comparativo-vad/tree/4d0ba3df32212f4f449e2f986b39a2b1dd20935e). O tempo de classificação é a mediana de três execuções por método e gravação.
+- O tempo de classificação é a mediana de três execuções por método e gravação.
+
+## Figuras do artigo
+
+As figuras foram elaboradas em Python com a biblioteca Matplotlib. Uma [versão anterior de visualizacao.py](https://github.com/isaquematosq/estudo-comparativo-vad/blob/4d0ba3df32212f4f449e2f986b39a2b1dd20935e/scripts/visualizacao.py) gerou os cinco arquivos de [graficos/](graficos/).
+
+| Arquivo | Conteúdo |
+|---|---|
+| `boxplot_reducao.png` | Distribuição das reduções percentuais nas 49 gravações. |
+| `tempos.png` | Distribuição dos tempos de classificação por método. |
+| `pares.png` | Comparação das reduções de Peak e STE em cada gravação. |
+| `formas_de_onda.png` | Formas de onda completas de `bmedin02`, original e processada por cada método. |
+| `janelas_removidas.png` | Cópia do detalhe dos cortes de `bmedin02`. |
+
+Após a elaboração das figuras, o [script de visualização](scripts/visualizacao.py) foi simplificado. A versão atual gera apenas `resultados/<faixa>/detalhe_cortes.png` para cada uma das 49 gravações. Os dois painéis mostram os mesmos 2 segundos do sinal original. As cores destacam os intervalos descartados e o percentual de cada título indica a redução da duração da gravação inteira, incluindo o efeito do *crossfade*.
 
 ## Como executar no Windows
 
@@ -48,7 +62,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Execute os scripts em ordem para gerar os WAVs e os intervalos, calcular as estatísticas e desenhar o detalhe dos cortes. Nesta versão, `visualizacao.py` gera apenas `detalhe_cortes.png` em cada pasta de faixa, usando os WAVs originais e os dois CSVs do processamento.
+Execute os scripts em ordem para gerar os WAVs e os intervalos, calcular as estatísticas e desenhar o detalhe dos cortes.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\processamento.py
