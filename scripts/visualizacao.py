@@ -1,6 +1,4 @@
-"""Figuras das gravações e do corpus a partir dos resultados do experimento."""
-from shutil import copyfile
-
+"""Desenha os cortes de Peak e STE no mesmo trecho de cada gravação."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -8,17 +6,10 @@ import numpy as np
 import pandas as pd
 import soundfile as sf
 
-from processamento import CORPUS, RAIZ, RESULTADOS
+from processamento import CORPUS, RESULTADOS
 
-GRAFICOS = RAIZ / "graficos"
-EXEMPLO = "bmedin02"
 ZOOM_S = 2
 CORES = {"peak": "#D98555", "ste": "#619BC2"}
-
-
-def salvar(fig, destino):
-    fig.savefig(destino, dpi=300, bbox_inches="tight")
-    plt.close(fig)
 
 
 def detalhe(arquivo, medidas, cortes):
@@ -47,43 +38,15 @@ def detalhe(arquivo, medidas, cortes):
         eixo.legend(loc="upper right", fontsize=8)
     eixos[-1].set(xlabel="Tempo no original (s)", xlim=(inicio / taxa, fim / taxa))
     destino = RESULTADOS / nome / "detalhe_cortes.png"
-    salvar(fig, destino)
-    if nome == EXEMPLO:
-        copyfile(destino, GRAFICOS / "janelas_removidas.png")
-        fig, eixos = plt.subplots(3, 1, sharex=True, sharey=True, figsize=(10, 6), layout="constrained")
-        fig.suptitle(f"{nome} · formas de onda completas")
-        for eixo, titulo in zip(eixos, ["Original", "peak", "ste"]):
-            onda = sinal if titulo == "Original" else sf.read(destino.parent / f"{titulo}_processado.wav")[0]
-            passo = max(1, len(onda) // 2400)
-            indices = np.arange(0, len(onda), passo)
-            eixo.vlines(indices / taxa, np.minimum.reduceat(onda, indices),
-                        np.maximum.reduceat(onda, indices), color="#185875", lw=0.5)
-            eixo.set_title(titulo.upper(), fontsize=10)
-        fig.supylabel("Amplitude (FS)")
-        eixos[-1].set_xlabel("Tempo em cada WAV (s)")
-        salvar(fig, GRAFICOS / "formas_de_onda.png")
+    fig.savefig(destino, dpi=300, bbox_inches="tight")
+    plt.close(fig)
 
 
 def main():
-    GRAFICOS.mkdir(exist_ok=True)
     dados = pd.read_csv(RESULTADOS / "metricas.csv")
     cortes = pd.read_csv(RESULTADOS / "janelas_removidas.csv")
     for arquivo, medidas in dados.groupby("arquivo"):
         detalhe(arquivo, medidas, cortes[cortes.arquivo == arquivo])
-    rotulos = [f"{m.upper()} ({grupo.limiar_dbfs.iloc[0]} dBFS)" for m, grupo in dados.groupby("metodo")]
-    for coluna, unidade, nome in [("reducao_pct", "Redução da duração (%)", "boxplot_reducao"),
-                                  ("tempo_classificacao_s", "Tempo de classificação (s)", "tempos")]:
-        fig, eixo = plt.subplots(layout="constrained")
-        eixo.boxplot([grupo[coluna] for _, grupo in dados.groupby("metodo")])
-        eixo.set_xticks([1, 2], rotulos)
-        eixo.set_ylabel(unidade)
-        salvar(fig, GRAFICOS / f"{nome}.png")
-    pares = pd.read_csv(RESULTADOS / "pares.csv")
-    fig, eixo = plt.subplots(layout="constrained")
-    eixo.plot([0, 1], pares[["peak", "ste"]].to_numpy().T, color="#185875", alpha=0.4, marker=".")
-    eixo.set_xticks([0, 1], rotulos)
-    eixo.set(xlim=(-0.15, 1.15), ylabel="Redução da duração (%)", title="Comparação pareada por gravação")
-    salvar(fig, GRAFICOS / "pares.png")
 
 
 if __name__ == "__main__":
